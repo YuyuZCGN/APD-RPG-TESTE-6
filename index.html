@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de Personagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="storageWarn" class="alert" hidden>O navegador não permitiu salvar. Exporte sua ficha para não perder dados.</p>
+
+  <main id="menu" hidden>
+    <header class="hero"><h1>Ficha de Personagem</h1><p>Escolha um sobrevivente ou crie um novo.</p></header>
+    <ul id="charList"></ul>
+    <button type="button" class="btn primary wide-btn" data-act="create">Create New Character</button>
+    <div class="row center">
+      <button type="button" class="btn" data-act="import">Importar JSON</button>
+      <button type="button" class="btn" data-act="exportAll">Exportar todos</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </main>
+
+  <main id="sheet" hidden>
+    <header class="top">
+      <button type="button" class="btn" data-act="back">← Personagens</button>
+      <input id="charName" aria-label="Nome do personagem" maxlength="60" autocomplete="off">
+      <button type="button" class="btn primary" data-act="save">Salvar Personagem</button>
+    </header>
+    <nav id="tabs" role="tablist" aria-label="Seções da ficha"></nav>
+    <div id="notice"></div>
+    <div id="view"></div>
+  </main>
+
+  <div id="modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="dialog">
+      <h2 id="mTitle"></h2><p id="mBody"></p>
+      <input id="mInput" maxlength="60" aria-label="Nome">
+      <div class="row end"><button type="button" class="btn" id="mNo">Cancelar</button><button type="button" class="btn danger" id="mOk">Confirmar</button></div>
+    </div>
+  </div>
+
+  <aside id="roller" hidden aria-live="polite">
+    <div class="row between"><strong id="rTitle"></strong><button type="button" class="btn" id="rClose" aria-label="Fechar">✕</button></div>
+    <div id="rDice"></div>
+    <div id="rTotal"></div>
+    <p id="rDetail"></p>
+  </aside>
+  <div id="toast" role="status"></div>
+
+  <noscript>Esta ficha precisa de JavaScript.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
